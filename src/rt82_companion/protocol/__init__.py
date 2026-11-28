@@ -1,0 +1,61 @@
+"""Protocol constants, pure packet builders, RGB565 conversion, and QGIF metadata."""
+
+from .constants import (
+    DISPLAY_HEIGHT,
+    DISPLAY_WIDTH,
+    QGIF_ALIGNED_HEIGHT,
+    QGIF_ALIGNED_WIDTH,
+    RT82_KBD_PID,
+    RT82_KBD_RAW_REPORT_BYTES,
+    RT82_KBD_USAGE,
+    RT82_KBD_USAGE_PAGE,
+    RT82_KBD_VID,
+    RT82_LCD_PID,
+    RT82_LCD_REPORT_BYTES,
+    RT82_LCD_USAGE,
+    RT82_LCD_USAGE_PAGE,
+    RT82_LCD_VID,
+)
+from .packets import (
+    HIDPacket,
+    ScreenInfoResponse,
+    build_data_chunk_packet,
+    build_keyboard_command,
+    build_lcd_command,
+    build_sync_time_packet,
+    is_error_response,
+    parse_screen_info_response,
+)
+from .qgif import DeferredQGIFEncoder, QGIFEncoder, QGIFHeaderInfo, inspect_qgif_header
+from .rgb565 import image_to_rgb565, rgb_to_rgb565
+
+__all__ = [
+    "DISPLAY_HEIGHT",
+    "DISPLAY_WIDTH",
+    "QGIF_ALIGNED_HEIGHT",
+    "QGIF_ALIGNED_WIDTH",
+    "RT82_KBD_PID",
+    "RT82_KBD_RAW_REPORT_BYTES",
+    "RT82_KBD_USAGE",
+    "RT82_KBD_USAGE_PAGE",
+    "RT82_KBD_VID",
+    "RT82_LCD_PID",
+    "RT82_LCD_REPORT_BYTES",
+    "RT82_LCD_USAGE",
+    "RT82_LCD_USAGE_PAGE",
+    "RT82_LCD_VID",
+    "DeferredQGIFEncoder",
+    "HIDPacket",
+    "QGIFEncoder",
+    "QGIFHeaderInfo",
+    "ScreenInfoResponse",
+    "build_data_chunk_packet",
+    "build_keyboard_command",
+    "build_lcd_command",
+    "build_sync_time_packet",
+    "image_to_rgb565",
+    "inspect_qgif_header",
+    "is_error_response",
+    "parse_screen_info_response",
+    "rgb_to_rgb565",
+]
