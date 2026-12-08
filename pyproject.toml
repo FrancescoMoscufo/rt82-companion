@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rt82-companion"
+version = "0.1.0"
+description = "Open-source desktop companion and customizable widget platform for the Epomaker RT82 mini LCD display."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.14"
+authors = [
+    { name = "Francesco Moscufo" },
+]
+keywords = ["epomaker", "rt82", "keyboard", "lcd", "widgets", "spotify", "hid", "pyside6"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Desktop Environment",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "hidapi>=0.14.0,<0.16.0",
+    "Pillow>=10.4.0,<12.0.0",
+    "psutil>=6.0.0,<8.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "PySide6>=6.7.0,<6.10.0",
+    "winrt-runtime>=2.1.0,<4.0.0; sys_platform == 'win32'",
+    "winrt-Windows.Foundation>=2.1.0,<4.0.0; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections>=2.1.0,<4.0.0; sys_platform == 'win32'",
+    "winrt-Windows.Media.Control>=2.1.0,<4.0.0; sys_platform == 'win32'",
+    "winrt-Windows.Storage.Streams>=2.1.0,<4.0.0; sys_platform == 'win32'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-qt>=4.4.0,<5.0.0",
+    "ruff>=0.7.0,<1.0.0",
+]
+
+[project.scripts]
+rt82-companion = "rt82_companion.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/FrancescoMoscufo/rt82-companion"
+Repository = "https://github.com/FrancescoMoscufo/rt82-companion"
+Issues = "https://github.com/FrancescoMoscufo/rt82-companion/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rt82_companion"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+qt_api = "pyside6"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
